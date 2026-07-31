@@ -1,0 +1,128 @@
+:root {
+  --bg: #fdfdfc;
+  --fg: #22201d;
+  --muted: #6f6a63;
+  --line: #e2ded7;
+  --accent: #8a5a2b;
+  --code-bg: #f4f2ee;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Microsoft YaHei Mono", "Sarasa Mono SC", monospace;
+  --sans: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16150f;
+    --fg: #e6e2d9;
+    --muted: #9a938a;
+    --line: #322f28;
+    --accent: #d8a35f;
+    --code-bg: #1e1c16;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 5rem;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 顶栏 */
+.top {
+  display: flex;
+  gap: 1.25rem;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.9rem;
+  margin-bottom: 2.5rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+.top .home { font-weight: 700; letter-spacing: 0.03em; }
+.top nav { display: flex; gap: 1rem; margin-left: auto; }
+.top a { color: var(--muted); }
+.top a[aria-current] { color: var(--fg); }
+
+h1 { font-size: 1.55rem; line-height: 1.45; margin: 0 0 1.2rem; }
+h2 { font-size: 1.15rem; margin: 2.6rem 0 0.9rem; }
+h3 { font-size: 1rem; margin: 2rem 0 0.7rem; }
+
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.6rem 0; }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+pre {
+  background: var(--code-bg);
+  padding: 1rem 1.1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+pre code { background: none; padding: 0; font-size: 0.85rem; }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+table { border-collapse: collapse; width: 100%; margin: 1.4rem 0; font-size: 0.92rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.55rem 0.7rem; text-align: left; vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.85rem; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.88rem; }
+
+/* 星系树 */
+.tree {
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  line-height: 1.9;
+  white-space: pre;
+  overflow-x: auto;
+  background: var(--code-bg);
+  padding: 1.2rem 1.1rem;
+  border-radius: 6px;
+}
+.tree a { color: var(--fg); border-bottom: 1px solid var(--line); }
+.tree a:hover { color: var(--accent); border-bottom-color: var(--accent); text-decoration: none; }
+.tag { color: var(--muted); }
+
+/* 列表页 */
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); display: flex; gap: 0.9rem; align-items: baseline; }
+.list .n { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); min-width: 2.4rem; }
+
+.post-title { margin-bottom: 0.4rem; }
+.post-meta { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-bottom: 2.4rem; }
+
+footer {
+  margin-top: 4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+footer a { color: var(--muted); }

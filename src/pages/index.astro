@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+// children 里以 "- " 开头的条目挂到上一条下面，形成第二层
+function nest(children) {
+  const out = [];
+  for (const raw of children) {
+    if (raw.startsWith('- ')) {
+      if (out.length) out[out.length - 1].kids.push(raw.slice(2));
+    } else {
+      out.push({ label: raw, kids: [] });
+    }
+  }
+  return out;
+}
+
+const lines = [{ prefix: '', label: 'unryuu' }, { prefix: '', label: '│' }];
+
+projects.forEach((p, i) => {
+  const lastProject = i === projects.length - 1;
+  lines.push({
+    prefix: lastProject ? '└── ' : '├── ',
+    label: p.data.title,
+    href: `/projects/${p.id}/`,
+    tag: p.data.status,
+  });
+
+  const stem = lastProject ? '    ' : '│   ';
+  const kids = nest(p.data.children);
+  kids.forEach((c, j) => {
+    const lastKid = j === kids.length - 1;
+    lines.push({ prefix: stem + (lastKid ? '└── ' : '├── '), label: c.label });
+    const stem2 = stem + (lastKid ? '    ' : '│   ');
+    c.kids.forEach((g, k) => {
+      lines.push({
+        prefix: stem2 + (k === c.kids.length - 1 ? '└── ' : '├── '),
+        label: g,
+      });
+    });
+  });
+
+  if (!lastProject) lines.push({ prefix: '', label: '│' });
+});
+
+// 直接写 {'\n'} 会被 Astro 的表达式解析吐出一个多余的 }，绕开转义
+const NL = String.fromCharCode(10);
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.num - a.data.num)
+  .slice(0, 5);
+---
+
+<Base section="home">
+  <div class="tree">{
+    lines.map((l) => (
+      <Fragment>
+        {l.prefix}
+        {l.href ? <a href={l.href}>{l.label}</a> : l.label}
+        {l.tag ? <span class="tag">{`  [${l.tag}]`}</span> : ''}
+        {NL}
+      </Fragment>
+    ))
+  }</div>
+
+  <p class="small muted">带下划线的可以点进去。</p>
+
+  <h2>最近写的</h2>
+  <ul class="list">
+    {posts.map((p) => (
+      <li>
+        <span class="n">{p.data.num.toString().padStart(3, '0')}</span>
+        <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+      </li>
+    ))}
+  </ul>
+  <p class="small"><a href="/blog/">全部文章 →</a></p>
+</Base>

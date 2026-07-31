@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+
+const { title, section } = Astro.props;
+const pageTitle = title ? `${title} · unryuu` : 'unryuu';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <link rel="alternate" type="application/rss+xml" title="unryuu" href="/rss.xml" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="home" href="/">unryuu</a>
+        <nav>
+          <a href="/" aria-current={section === 'home' ? 'page' : undefined}>作品</a>
+          <a href="/blog/" aria-current={section === 'blog' ? 'page' : undefined}>博客</a>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer>
+        <a href="https://github.com/unryuu">GitHub</a> ·
+        <a href="https://www.zhihu.com/column/c_2035132561178014412">知乎</a> ·
+        <a href="https://t.me/dragonbro888">Telegram</a> ·
+        <a href="https://space.bilibili.com/52459013">Bilibili</a> ·
+        <a href="/rss.xml">RSS</a>
+      </footer>
+    </div>
+  </body>
+</html>

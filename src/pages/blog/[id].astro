@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const sorted = [...posts].sort((a, b) => a.data.num - b.data.num);
+  return posts.map((post) => {
+    const same = sorted.filter((p) => p.data.column === post.data.column);
+    const i = same.findIndex((p) => p.id === post.id);
+    return {
+      params: { id: post.id },
+      props: { post, prev: same[i - 1], next: same[i + 1] },
+    };
+  });
+}
+
+const { post, prev, next } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} section="blog">
+  <h1 class="post-title">{post.data.title}</h1>
+  <div class="post-meta">
+    {post.data.column} · {post.data.num.toString().padStart(3, '0')}
+  </div>
+
+  <Content />
+
+  <hr />
+  <p class="small">
+    {prev ? <a href={`/blog/${prev.id}/`}>← {prev.data.title}</a> : ''}
+    {prev && next ? <span class="muted">{'　·　'}</span> : ''}
+    {next ? <a href={`/blog/${next.id}/`}>{next.data.title} →</a> : ''}
+  </p>
+  <p class="small"><a href="/blog/">全部文章</a></p>
+</Base>

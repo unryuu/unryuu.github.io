@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const posts = await getCollection('blog');
+const columns = [...new Set(posts.map((p) => p.data.column))];
+const grouped = columns.map((c) => ({
+  name: c,
+  posts: posts
+    .filter((p) => p.data.column === c)
+    .sort((a, b) => b.data.num - a.data.num),
+}));
+---
+
+<Base title="博客" section="blog">
+  <h1>博客</h1>
+  {grouped.map((g) => (
+    <Fragment>
+      <h2>{g.name}</h2>
+      <ul class="list">
+        {g.posts.map((p) => (
+          <li>
+            <span class="n">{p.data.num.toString().padStart(3, '0')}</span>
+            <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  ))}
+</Base>
